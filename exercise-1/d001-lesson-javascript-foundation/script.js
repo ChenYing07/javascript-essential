@@ -1,37 +1,26 @@
 
-// function calculateMemberTotal(unitPrice, quantity, isMember,){
-//     let subtotal;
-//     let discountPrice;
+function calculateMemberTotal(unitPrice, quantity, isMember,){
+    let subtotal;
+    let deliveryFee;
 
-//     if (quantity <= 0){
-//         return null;
-//     }
+    if (quantity <= 0){
+        return null;
+    }
 
-//     subtotal = unitPrice * quantity;
-//     discountPrice = subtotal - quantity;
-        
-//     if (isMember === true || subtotal >= 50){
-//         return (subtotal + 0);
-//     }else if(isMember === false || subtotal <= 50){
-//         return (subtotal + 5);
-//     }
+    subtotal = unitPrice * quantity;
 
-//     if (quantity >= 10){
-//         return discountPrice;
-//     }
-// }
+    if (quantity >= 10){
+        subtotal = subtotal - quantity;
+    }
 
-function calculateMemberTotal(unitPrice, quantity, isMember) {
-  if (quantity <= 0) {
-    return null;
-  }
+    deliveryFee = isMember || subtotal >= 50 ? 0 : 5;
 
-  const subtotal = (quantity >= 10 ? unitPrice - 1 : unitPrice) * quantity;
-  const deliveryFee = isMember || subtotal >= 50 ? 0 : 5;
+    
 
-  return subtotal + deliveryFee;
+    return subtotal + deliveryFee;
 }
 
+ 
 console.log (calculateMemberTotal(12, 3, false))
 console.log (calculateMemberTotal(12, 3, true))
 console.log (calculateMemberTotal(12, 0, true))
