@@ -27,9 +27,9 @@ function determineGrade(score) {
 
 const testScores = [90, 89, 80, 79, 70, 69, 60, 59, -1, 101, "eighty"];
 
-// for (const index = 0; index < testScores.length; index += 1) {
-//   console.log(testScores[index] + "Score:" + determineGrade(testScores));
-// }
+for (const score of testScores) {
+  console.log(determineGrade(score));
+}
 
 console.log(determineGrade(95));
 console.log(determineGrade(94.5));

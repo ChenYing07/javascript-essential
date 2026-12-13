@@ -1,11 +1,19 @@
-const cart = ["notebook", "pen", "bag"];
-const prices = [12, 5, 30];
+function makeSaleCart(cart, discount) {
+  return cart.map((item) => ({
+    ...item,
+    price: item.price - discount,
+  }));
+}
 
-cart.splice(1, 1);
-const item = { name: "pen", price: 5 };
 
-console.log(item.name); 
-console.log(item.price); 
-console.log(item.name + " RM" + item.price); 
 
-console.log(cart[1] + " RM" + prices[1]); 
+
+ const cart = [
+  { name: "notebook", price: 12 },
+  { name: "pen", price: 5 },
+  { name: "bag", price: 30 },
+  { name: "pencil", price: 8 },
+  ];
+
+console.log(makeSaleCart(cart, 6));
+console.log(cart);
