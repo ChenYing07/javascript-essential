@@ -2,9 +2,27 @@
 
 ## 1. What was the output of the required tests, before the extra rules?
 
+console.log(temperatureConverter(30, "C")); output 86
+
+console.log(temperatureConverter(90, "F")); output 32.22222222222
+
+console.log(temperatureConverter(0, "C"));  output 32
+
+console.log(temperatureConverter(10, "K"));  output null
 
 ## 2. What was the output of the six calls in "Extra rules"?
 
+console.log(temperatureConverter(100, "c")); output: 212
+
+console.log(temperatureConverter(-40, "f")); output: -40
+
+console.log(temperatureConverter(-273.15, "C")); output: -459.67
+
+console.log(temperatureConverter(-273.16, "C")); output: null
+
+console.log(temperatureConverter(-460, "F")); output: null
+
+console.log(temperatureConverter("30", "C")); output: null
 
 ## 3. A classmate's version gives 86 for `temperatureConverter(30, "C")`, but a wrong result for `temperatureConverter(90, "F")`. What does it return, and which line is wrong? Why is the first formula correct without brackets?
 
