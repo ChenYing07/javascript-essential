@@ -38,6 +38,7 @@ function temperatureConverter(temperature, unit) {
 }
 ```
 
+The `temperatureConverter(90, "F")` return 72.22222222222223, the return temperature - 32 * 5 / 9; is wrong because doesnt have bracket on "temperature - 32" which makes it does the multiply and divide first. The first formula is correct without brackets because it was in the correct order of calculation.
 
 ## 4. Why is 0 a valid input for your function, but not for the shop function below?
 

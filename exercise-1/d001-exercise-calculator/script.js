@@ -11,7 +11,7 @@ function basicCalculator(firstNumber, secondNumber, operation) {
  }else if (operation === "divide"){
   return (firstNumber / secondNumber);
  }else if (operation === "average"){
-  return (firstNumber + secondNumber / 2);
+  return ((firstNumber + secondNumber) / 2);
  }
  
   return "Unknown operation";
@@ -30,3 +30,9 @@ console.log(basicCalculator(10, 0, "divide"));
 console.log(basicCalculator(10, 5, "power"));
 console.log(basicCalculator(10, 5, "Add"));
 
+
+let price = 20;
+let oldPrice = price;
+price = price - 5;
+oldPrice = price + 1;
+console.log(oldPrice);

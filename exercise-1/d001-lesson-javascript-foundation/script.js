@@ -28,3 +28,22 @@ console.log (calculateMemberTotal(6, 9, false))
 console.log (calculateMemberTotal(6, 10, false))
 console.log (calculateMemberTotal(5, 10, false))
 console.log (calculateMemberTotal(5, 10, true))
+
+function calculateOrderTotal(unitPrice, quantity) {
+  if (quantity <= 0) {
+    return null;
+  }
+
+  const subtotal = unitPrice * quantity;
+
+  if (subtotal >= 50) {
+    return subtotal;
+  }
+
+  return subtotal + 5;
+}
+console.log(calculateOrderTotal(51, 1));
+console.log(calculateOrderTotal(25, 2));
+console.log(calculateOrderTotal(10, 5));
+console.log(calculateOrderTotal(49, 1));
+console.log(calculateOrderTotal(21, 0));

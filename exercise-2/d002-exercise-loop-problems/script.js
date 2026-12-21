@@ -52,9 +52,9 @@ const lttr = [];
   return null;
  }
 
-  for(letters of letters){
-    if (letters === specificLetter){
-      lttr.push (letters = specificLetter);
+  for(let letter of letters){
+    if (letter === specificLetter){
+      lttr.push (letter = specificLetter);
     }
   }
 
@@ -64,19 +64,19 @@ const amounts = lttr.length;
 }
 
 // console.log(sumArray([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])); // 55
-console.log(sumEvenNumbers([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])); // 30
+// console.log(sumEvenNumbers([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])); // 30
 // console.log(concatenateStrings(["Hello", "World", "in", "JavaScript"]));// HelloWorldinJavaScript
 // console.log(concatenateStrings(["one"]));
 // console.log(
 //   countSpecificLetterFrequency(["a", "b", "a", "c", "b", "a", "d"], "a"),
 // );
-console.log(sumArray([]));
-console.log(sumEvenNumbers([1, 3, 5]));
+// console.log(sumArray([]));
+// console.log(sumEvenNumbers([1, 3, 5]));
 // console.log(concatenateStrings([]));
 // console.log(countSpecificLetterFrequency(["b", "c"], "a"));
 // console.log(countSpecificLetterFrequency(["a", "b", "a"], 1));
 // console.log(countSpecificLetterFrequency([], "a"));
-console.log(sumArray([1, "2", 3]));
-console.log(sumArray(["a", "b"]));
-console.log(sumEvenNumbers([2, "4", 6]));
-console.log(sumEvenNumbers([-4, 3, "8"]));
+// console.log(sumArray([1, "2", 3]));
+// console.log(sumArray(["a", "b"]));
+// console.log(sumEvenNumbers([2, "4", 6]));
+// console.log(sumEvenNumbers([-4, 3, "8"]));

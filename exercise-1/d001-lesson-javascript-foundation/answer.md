@@ -11,7 +11,7 @@ let oldPrice = price;
 price = price - 5;
 oldPrice = price + 1;
 ```
-
+The 'price' value is 20, the 'oldPrice' value is equal to price. After this code "price = price - 5;" the 'price' is now 15 and the 'oldPrice' is 15 as well. Going to next, after this code "oldPrice = price + 1;" The 'price' still remain the same value but the 'oldPrice' is now 16.
 
 ## 2. What are the two lines of output? Why is `total` not 41?
 
@@ -27,7 +27,7 @@ function getFee(subtotal) {
 const total = 36 + getFee(36);
 console.log(total);
 ```
-
+This function
 
 ## 3. The shop changes its rule to "free delivery for more than 50". What do you change in this function? Which of these calls change their result?
 
@@ -46,14 +46,22 @@ function calculateOrderTotal(unitPrice, quantity) {
   if (subtotal >= 50) {
     return subtotal;
   }
-
-  return subtotal + 5;
-}
+    return subtotal + 5;
+  }
 ```
-
 The calls: `calculateOrderTotal(10, 5)`, `calculateOrderTotal(49, 1)`,
 `calculateOrderTotal(51, 1)` and `calculateOrderTotal(25, 2)`.
 
+I would change the condition for "if (subtotal >= 50)" to "if (subtotal > 50)" 
+After the change the call result is going to change from:
+
+`calculateOrderTotal(10, 5)` output: 50 => 55
+
+`calculateOrderTotal(49, 1)` output: 54 remain the same.
+
+`calculateOrderTotal(51, 1)` output: 51 remain the same.
+
+`calculateOrderTotal(25, 2)` output: 50 => 55
 
 ## 4. A classmate moves the guard below the free-delivery check. For a unit price of 0 or more, does any call now give a wrong result? Give the call, or explain why no such call exists.
 
