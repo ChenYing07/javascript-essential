@@ -18,3 +18,7 @@ console.log (collectBargains([12, 5, 30, 8], 10));
 console.log(collectBargains([12, 5, 30, 8], 12));
 console.log(collectBargains([12, 5, 30, 8], 4));
 console.log(collectBargains([], 10));
+
+for (let index = 0; index <= prices.length; index += 1) {
+  console.log(index, prices);
+}

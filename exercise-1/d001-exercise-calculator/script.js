@@ -29,10 +29,3 @@ console.log(basicCalculator(10, 0, "average"));
 console.log(basicCalculator(10, 0, "divide"));
 console.log(basicCalculator(10, 5, "power"));
 console.log(basicCalculator(10, 5, "Add"));
-
-
-let price = 20;
-let oldPrice = price;
-price = price - 5;
-oldPrice = price + 1;
-console.log(oldPrice);

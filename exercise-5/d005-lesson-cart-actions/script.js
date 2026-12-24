@@ -4,6 +4,7 @@ const nameInput = document.querySelector("#item-name");
 const priceInput = document.querySelector("#item-price");
 const addButton = document.querySelector("#add-item");
 const checkoutButton = document.querySelector("#checkout");
+const undoButton = document.querySelector("#undo");
 
 function showCart(cart) {
   list.replaceChildren();
@@ -26,15 +27,43 @@ function showCart(cart) {
     removeButton.textContent = "Remove";
     removeButton.setAttribute("type", "button");
     removeButton.addEventListener("click", function () {
-      cart.splice(index, 1);
+    const [removedItem] = cart.splice(index, 1);
+     removedItemCart.push(removedItem);
       showCart(cart);
       message.textContent = item.name + " removed.";
+      if(removedItemCart.length > 1){
+   removedItemCart.splice(0, 1);
+  }
+      console.log(removedItem);
+      console.log(removedItemCart);
     });
     line.append(removeButton);
 
     list.append(line);
   });
 }
+
+const removedItemCart = [];
+if(removedItemCart.length > 1){
+   removedItemCart.splice(1, 1);
+  }
+undoButton.addEventListener("click", function (){
+  if(removedItemCart.length > 1){
+   removedItemCart.splice(1, 1);
+  }
+  if(removedItemCart.length === 0){
+    message.textContent = "Nothing to undo.";
+    return;
+  }else{
+  const [undoItem] = removedItemCart.splice(0, 1);
+  cart.push(undoItem);
+  showCart(cart);
+  message.textContent = undoItem.name + " is back.";
+  console.log(cart);
+  console.log(removedItemCart);
+  console.log(undoItem);
+  }
+})
 
 function addItem() {
   const name = nameInput.value.trim();

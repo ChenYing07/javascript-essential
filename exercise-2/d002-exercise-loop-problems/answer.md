@@ -12,11 +12,25 @@ countSpecificLetterFrequency(["a", "b", "a", "c", "b", "a", "d"], "a")  result:3
 
 
 
-
-
-
 ## 2. What was the output of the nine calls in "Extra rules"?
 
+console.log(sumArray([1, "2", 3])); output: 4
+
+console.log(sumArray(["a", "b"])); output: 0
+
+console.log(sumEvenNumbers([2, "4", 6])); output: 8
+
+console.log(sumEvenNumbers([-4, 3, "8"])); output: -4
+
+console.log(concatenateStrings(["Hello", "World", "in", "JavaScript"])); output: Hello World in JavaScript
+
+console.log(concatenateStrings(["one"])); output: one
+
+console.log(concatenateStrings([])); output: empty
+
+console.log(countSpecificLetterFrequency(["a", "b", "a"], 1)); output: null
+
+console.log(countSpecificLetterFrequency([], "a")); output: 0
 
 ## 3. A classmate's `sumArray` must return the sum of all the numbers in the array. What does `sumArray([1, 2, 3])` print with this version? In which iteration does it go wrong, and why? Which character do you change to fix it?
 
