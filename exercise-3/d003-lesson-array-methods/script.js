@@ -17,10 +17,10 @@ const cart = [
   ];
 
 console.log(makeSaleCart(cart, 6));
-// console.log(cart);
-// console.log(makeSaleCart(cart, 1));
-// console.log(makeSaleCart(cart, 0));
-// console.log(makeSaleCart([], 6));
+console.log(cart);
+console.log(makeSaleCart(cart, 1));
+console.log(makeSaleCart(cart, 0));
+console.log(makeSaleCart([], 6));
 
 // function makeSaleCart(cart, discount) {
 //   const result = cart.map(function (item){

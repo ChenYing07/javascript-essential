@@ -27,7 +27,7 @@ function getFee(subtotal) {
 const total = 36 + getFee(36);
 console.log(total);
 ```
-This function
+The output is ```5``` and ```NaN```. This function does not have return statement so it returns ```undefined``` and ```total``` is 36 + ```undefined``` which it turns into ```NaN```.
 
 ## 3. The shop changes its rule to "free delivery for more than 50". What do you change in this function? Which of these calls change their result?
 
@@ -102,7 +102,7 @@ function calculateOrderTotal(unitPrice, quantity) {
   return subtotal + 5;
 }
 ```
-
+No such call exists. If unitPrice >= 0 and quantity <= 0, then subtotal (unitPrice * quantity) is always 0 or negative. It will never be >= 50, so the code always skips the free-delivery if block, reaches the guard if (quantity <= 0), and correctly returns null.
 
 ## 5. What happens when you call `calculateOrderTotal(12, 3)` with this version? How do you fix it?
 
@@ -119,10 +119,17 @@ function calculateOrderTotal(unitPrice, quantity) {
   return subtotal + 5;
 }
 ```
-
+It would be an error. I would fix it by moving out the ```const subtotal = unitPrice * quantity;``` and put it below the ``` if (quantity > 0) {}```. After that i would add ```return null;``` inside the ``` if (quantity > 0) {}```.
 
 ## 6. The shop changes delivery: below RM30 it costs RM8, from RM30 to RM49 it costs RM5, from RM50 it is free. Write the smallest list of subtotals that tests every boundary, with the delivery fee that you expect for each.
 
+29 => RM8
+
+30 => RM5
+
+49 => RM5
+
+50 => RM0
 
 ## 7. A classmate puts the member check before the guard. Which call in the table gives a wrong result? What does it return, and why?
 

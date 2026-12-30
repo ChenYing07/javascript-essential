@@ -46,6 +46,7 @@ function sumArray(numbers) {
 console.log(sumArray([1, 2, 3]));
 ```
 
+It prints ```NaN```. It goes wrong on the 4th iteration. The final iteration index equals to 3 but there's only 3 items in the array which makes ```number[3]``` is ```undefined```, so ```total + undefined``` becomes ```NaN```. To fix it the classmate should change the second iteration from ```index <= numbers.length;``` to ```index < numbers.length;```.
 
 ## 4. A classmate's function must return how many items of `letters` are exactly the same as `specificLetter`. What happens when you call it? Why? How do you fix it?
 
@@ -53,6 +54,24 @@ console.log(sumArray([1, 2, 3]));
 function countSpecificLetterFrequency(letters, specificLetter) {
   for (let index = 0; index < letters.length; index += 1) {
     let count = 0;
+    if (letters[index] === specificLetter) {
+      count = count + 1;
+    }
+  }
+  return count;
+}
+
+console.log(countSpecificLetterFrequency(["a", "b", "a"], "a"));
+```
+It returns an error because ```count``` is not defined when it tries to ```return count;```. To fix it the classmate should move the ```let count = 0;``` to be above of the loop.
+
+the fixed version would be like:
+
+```js
+function countSpecificLetterFrequency(letters, specificLetter) {
+   let count = 0;
+
+  for (let index = 0; index < letters.length; index += 1) {
     if (letters[index] === specificLetter) {
       count = count + 1;
     }

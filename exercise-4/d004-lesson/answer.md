@@ -8,7 +8,7 @@ const line = document.createElement("li");
 line.textContent = "ruler RM3";
 list.append(line);
 ```
-
+It gives an error because it couldn't read the ```"cart-list"```. It can't read it because there's no ```#``` in the ```const list = document.querySelector("cart-list");```.
 
 ## 2. A classmate wants to show "eraser RM2" as a new line in the list `<ul id="cart-list">`. The page shows no new line, and the Console shows no error. Why? What do they add?
 
@@ -18,7 +18,7 @@ const line = document.createElement("li");
 line.textContent = "eraser RM2";
 console.log(line.textContent);
 ```
-
+The page doesn't show new line because the ```createElement("li")``` is not append. They should add a new line ```list.append(line);``` at the bottom.
 
 ## 3. The page has a list `<ul id="cart-list">` with three `<li>` elements. A classmate wants all three lines to get the class `bargain`, but only the first one gets it. Why? How do they give the class to all three?
 
@@ -26,7 +26,7 @@ console.log(line.textContent);
 const line = document.querySelector("#cart-list li");
 line.classList.add("bargain");
 ```
-
+Only the first <li> gets the bargain class because document.querySelector("#cart-list li") returns only the first matching element. To give the class to all three, the classmate should use document.querySelectorAll("#cart-list li") and loop over the NodeList with forEach (or a for loop), calling item.classList.add("bargain") on each one.
 
 ## 4. A customer types their name in a form, and the page shows it in a heading. A classmate's code is below. The customer types `<b>Ali</b>`. What does the heading show? Why?
 

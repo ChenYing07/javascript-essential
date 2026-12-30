@@ -40,7 +40,36 @@ for (let index = 0; index < sizes.length; index += 1) {
 
 console.log(sizes);
 ```
+This code print: [ 'large', 'tiny' ]
 
+The 'large' is wrong. 'large' were skipped because ```splice(index, 1)``` removes 'small' at index 0 and 'large' become index 0 after 'small' got removed.
+
+Here's the solutions:
+
+1st solution Loop backwards:
+```js
+const sizes = ["small", "large", "medium", "tiny"];
+
+for (let index = sizes.length -1; index >= 0; index -= 1){
+  if (sizes[index].length > 4) {
+    sizes.splice(index, 1);
+  }
+}
+
+console.log(sizes);
+```
+2nd solution filter:
+```js
+const sizes = ["small", "large", "medium", "tiny"];
+
+for (let index = 0; index < sizes.length; index += 1) {
+  if (sizes[index].length > 4) {
+    sizes.splice(index, 1);
+  }
+}
+
+console.log(sizes);
+```
 
 ## 4. A classmate wants to print "Black is in the palette" when the palette has the color black. What does this code print? Why? Which method must they use?
 
@@ -57,3 +86,4 @@ if (hasBlack === true) {
   console.log("No black");
 }
 ```
+It prints "No black". filter() returns an array ```["black"]``` it wasn't a boolean which make this ```if (hasBlack === true)``` condition was never met. They should use ```.some()``` instead.
